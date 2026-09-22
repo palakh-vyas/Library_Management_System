@@ -1,0 +1,96 @@
+﻿@model IEnumerable<Library_Management_System.Models.Book>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="home-header mb-5">
+
+    <small class="text-secondary text-uppercase">
+        Library Management
+    </small>
+
+    <h1 class="fw-bold">
+        Welcome to Library
+    </h1>
+
+    <p class="text-muted">
+        Discover books, manage borrowing and explore our collection.
+    </p>
+
+</div>
+
+<h3 class="mb-4">
+    Featured Books
+</h3>
+
+<div class="row g-4">
+
+    @foreach (var book in Model)
+    {
+        <div class="col-md-4">
+
+            <div class="card shadow-sm h-100">
+
+                <div class="card-body text-center">
+
+                    <div class="mb-3">
+                        <i class="fas fa-book fa-4x text-primary"></i>
+                    </div>
+
+                    <h5>
+                        @book.Title
+                    </h5>
+
+                    <p class="text-muted">
+                        by @book.Author
+                    </p>
+
+                    @if (book.IsAvailable)
+                    {
+                        <span class="badge bg-success">
+                            Available
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+                            Borrowed
+                        </span>
+                    }
+
+                    <br />
+
+                    <a asp-controller="Books"
+                       asp-action="Details"
+                       asp-route-id="@book.BookId"
+                       class="btn btn-primary mt-3">
+
+                        View Details
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+<div class="mt-5">
+
+    <h3>
+        Library Announcements
+    </h3>
+
+    <div class="alert alert-info">
+
+        <b>New Arrivals:</b>
+
+        Check out the latest books added to our collection!
+
+    </div>
+
+</div>

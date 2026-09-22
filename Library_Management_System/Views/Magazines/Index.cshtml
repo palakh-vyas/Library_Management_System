@@ -1,0 +1,47 @@
+@model IEnumerable<Library_Management_System.Models.Magazine>
+
+@{
+    ViewData["Title"] = "Magazines";
+}
+
+<h1>Magazines</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">
+        Add New Magazine
+    </a>
+</p>
+
+
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Publisher</th>
+            <th>Issue Number</th>
+            <th>Published Date</th>
+        </tr>
+    </thead>
+
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Title</td>
+
+                <td>@item.Publisher</td>
+
+                <td>@item.IssueNumber</td>
+
+                <td>@item.PublishedDate</td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

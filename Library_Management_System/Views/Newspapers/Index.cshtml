@@ -1,0 +1,41 @@
+@model IEnumerable<Library_Management_System.Models.Newspaper>
+
+@{
+    ViewData["Title"] = "Newspapers";
+}
+
+<h1>Newspapers</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add Newspaper</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Newspaper Name</th>
+            <th>Publisher</th>
+            <th>Date</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.NewspaperName</td>
+                <td>@item.Publisher</td>
+                <td>@item.PublishDate</td>
+                <td>@item.Price</td>
+
+                <td>
+                    <a asp-action="Edit" asp-route-newspaperid="@item.NewspaperId">Edit</a> |
+                    <a asp-action="Details" asp-route-newspaperid="@item.NewspaperId">Details</a> |
+                    <a asp-action="Delete" asp-route-newspaperid="@item.NewspaperId">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
